@@ -1,0 +1,21 @@
+# Documentation
+
+- [feature-checklist.md](feature-checklist.md) — every planned capability, marked against DeuteriumCAD (the roadmap checklist)
+- [user-guide.md](user-guide.md) — using the desktop application
+- [commands.md](commands.md) — the command / MCP tool reference
+- [file-formats.md](file-formats.md) — native, STEP, STL and OBJ support
+- [expressions.md](expressions.md) — parameters and the expression language
+- [document-units.md](document-units.md) — document units, precision, grid and snap settings, and how typed values convert
+- [kernel.md](kernel.md) — notes on the geometry kernel for contributors
+- [behaviour/](behaviour/README.md) — the behaviour specifications, area by area, and how DeuteriumCAD maps them
+- [audits/audit-form.md](audits/audit-form.md) — audit of the FORM (subdivision) environment: every command and UI entry through the API, MCP and the UI, fixes and timings
+- [audits/audit-surface.md](audits/audit-surface.md) — audit of the SURFACE tab: every command through the API, MCP and the UI, fixes, timings and remaining gaps
+- [audits/audit-sketch-create.md](audits/audit-sketch-create.md) — audit of the sketch creation tools, snapping and inference, palette options and profiles: every command, MCP tool and UI entry checked, fixes and timings
+- [audits/audit-sketch-modify-constrain.md](audits/audit-sketch-modify-constrain.md) — audit of the sketch modify tools, constraints, dimensions and the solver (API, MCP, UI, docs, performance)
+- [audits/audit-solid-modify.md](audits/audit-solid-modify.md) — audit of SOLID > MODIFY (and the patterns and mirror): every operation through the command API, MCP and the UI, the fixes made, timings and what remains
+- [audits/audit-construct-inspect-insert-select.md](audits/audit-construct-inspect-insert-select.md) — audit of CONSTRUCT, INSPECT, INSERT and SELECT: what was exercised through the command API, MCP and the headless UI, fixes, timings and what is not covered
+- [audits/audit-assemble.md](audits/audit-assemble.md) — audit of ASSEMBLE (components, joints, drives, contact, motion studies, the freeze bar): what the command API, the headless UI and MCP tests exercise, the bugs fixed, timings and what is not covered
+- [audits/audit-mesh.md](audits/audit-mesh.md) — audit of the MESH tab and mesh to CAD: what the mesh commands do, what was exercised through the command API, MCP and the headless UI, fixes, timings and what is not covered
+- [audits/audit-step-import-quoting.md](audits/audit-step-import-quoting.md): audit of STEP import for 3D-print quoting on 26 customer files against reference results (accuracy, speed, memory), the synthetic failure probes, the profile of pcurve fitting and its fix, coverage gaps, a prioritised fix list and a shadow-mode decision test
+- [../ARCHITECTURE.md](../ARCHITECTURE.md) — crate-level design
+- [licensing.md](licensing.md) — third-party licences and notices, fonts, platforms and signing, notes for a commercial release (Google Drive)

@@ -1,0 +1,19 @@
+[package]
+name = "cad-mcp"
+description = "Model Context Protocol server exposing DeuteriumCAD modelling commands over stdio, optionally bridged to a running desktop session"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "deuteriumcad-mcp"
+path = "src/main.rs"
+
+[dependencies]
+cad-api.workspace = true
+cad-math.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+log.workspace = true
+env_logger.workspace = true

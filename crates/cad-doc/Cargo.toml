@@ -1,0 +1,27 @@
+[package]
+name = "cad-doc"
+description = "Parametric document: parameters and expressions, feature timeline, incremental regeneration, undo"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dependencies]
+cad-math.workspace = true
+cad-geom.workspace = true
+cad-brep.workspace = true
+cad-mesh.workspace = true
+cad-sketch.workspace = true
+cad-model.workspace = true
+cad-subd.workspace = true
+cad-sim.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+indexmap.workspace = true
+rayon.workspace = true
+log.workspace = true
+ron.workspace = true
+siphasher.workspace = true
+
+[dev-dependencies]
+approx.workspace = true

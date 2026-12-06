@@ -1,0 +1,88 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/cad-math",
+    "crates/cad-geom",
+    "crates/cad-mesh",
+    "crates/cad-brep",
+    "crates/cad-sketch",
+    "crates/cad-model",
+    "crates/cad-render",
+    "crates/cad-subd",
+    "crates/cad-sim",
+    "crates/cad-doc",
+    "crates/cad-io",
+    "crates/cad-library",
+    "crates/cad-api",
+    "crates/cad-mcp",
+    "crates/cad-app",
+]
+default-members = ["crates/cad-app"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+repository = "https://github.com/jan3ll3/DeuteriumCAD"
+authors = ["DeuteriumCAD contributors"]
+
+[workspace.dependencies]
+cad-math = { path = "crates/cad-math" }
+cad-geom = { path = "crates/cad-geom" }
+cad-mesh = { path = "crates/cad-mesh" }
+cad-brep = { path = "crates/cad-brep" }
+cad-sketch = { path = "crates/cad-sketch" }
+cad-model = { path = "crates/cad-model" }
+cad-render = { path = "crates/cad-render" }
+cad-subd = { path = "crates/cad-subd" }
+cad-sim = { path = "crates/cad-sim" }
+cad-doc = { path = "crates/cad-doc" }
+cad-io = { path = "crates/cad-io" }
+cad-library = { path = "crates/cad-library" }
+cad-api = { path = "crates/cad-api" }
+
+glam = { version = "0.34", features = ["serde"] }
+serde = { version = "1.0", features = ["derive", "rc"] }
+serde_json = "1.0"
+ron = "0.12"
+nalgebra = "0.35"
+spade = "2.15"
+robust = "1.2"
+thiserror = "2.0"
+anyhow = "1.0"
+rayon = "1.12"
+log = "0.4"
+env_logger = "0.11"
+smallvec = { version = "1.15", features = ["serde"] }
+indexmap = { version = "2.14", features = ["serde"] }
+bytemuck = { version = "1.25", features = ["derive"] }
+egui = "0.36.2"
+eframe = { version = "0.36.2", default-features = false, features = ["default_fonts", "wgpu", "x11", "wayland", "accesskit", "persistence"] }
+egui-wgpu = "0.36.2"
+wgpu = "30"
+rfd = "0.17"
+png = "0.18"
+zune-jpeg = "0.5"
+pollster = "0.4"
+approx = "0.5"
+skrifa = "0.44"
+roxmltree = "0.21"
+miniz_oxide = "0.9"
+crc32fast = "1.5"
+siphasher = "1.0"
+epaint_default_fonts = "0.36.2"
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+debug = 1
+
+[profile.bench]
+inherits = "release"

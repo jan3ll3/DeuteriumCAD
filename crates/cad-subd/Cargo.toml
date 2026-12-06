@@ -1,0 +1,18 @@
+[package]
+name = "cad-subd"
+description = "Subdivision surfaces for DeuteriumCAD: quad control cages, bicubic patch approximation of Catmull-Clark limit surfaces, fitting cages to meshes, conversion to B-rep"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dependencies]
+cad-math.workspace = true
+cad-geom.workspace = true
+cad-brep.workspace = true
+cad-mesh.workspace = true
+rayon.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+approx.workspace = true

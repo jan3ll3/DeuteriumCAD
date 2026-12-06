@@ -1,0 +1,15 @@
+[package]
+name = "cad-math"
+description = "Foundation math for the DeuteriumCAD kernel: f64 vectors, tolerances, planes, frames, boxes, transforms, robust predicates"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dependencies]
+glam.workspace = true
+serde.workspace = true
+robust.workspace = true
+
+[dev-dependencies]
+approx.workspace = true

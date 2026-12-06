@@ -1,0 +1,15 @@
+[package]
+name = "cad-sim"
+description = "Voxel finite-element simulation for DeuteriumCAD: linear static stress, modal, steady thermal and topology optimisation"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dependencies]
+cad-math.workspace = true
+cad-mesh.workspace = true
+thiserror.workspace = true
+rayon.workspace = true
+nalgebra.workspace = true
+serde.workspace = true

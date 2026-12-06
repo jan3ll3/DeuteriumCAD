@@ -1,0 +1,39 @@
+[package]
+name = "cad-api"
+description = "Command layer: named JSON-parameterised operations on a modelling session, shared by the GUI command palette and the MCP server"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[features]
+default = []
+# Google Drive hubs (HTTPS through the OS TLS stack).
+gdrive = ["cad-library/gdrive"]
+
+[dependencies]
+cad-math.workspace = true
+cad-geom.workspace = true
+cad-brep.workspace = true
+cad-mesh.workspace = true
+cad-sketch.workspace = true
+cad-model.workspace = true
+cad-subd.workspace = true
+cad-doc.workspace = true
+cad-io.workspace = true
+cad-library.workspace = true
+cad-sim.workspace = true
+cad-render.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+log.workspace = true
+rayon.workspace = true
+skrifa.workspace = true
+
+[dev-dependencies]
+png.workspace = true
+cad-render.workspace = true
+epaint_default_fonts.workspace = true
+miniz_oxide.workspace = true
+ron.workspace = true

@@ -1,0 +1,14 @@
+[package]
+name = "cad-render"
+description = "CPU rendering of bodies to images: design thumbnails, previews and headless pictures"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dependencies]
+cad-math.workspace = true
+cad-brep.workspace = true
+cad-geom.workspace = true
+png.workspace = true
+rayon.workspace = true

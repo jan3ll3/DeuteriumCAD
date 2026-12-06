@@ -1,0 +1,80 @@
+name: UI branch checks and previews
+
+on:
+  push:
+    branches: ["ui/aesthetics-and-themes", "branding/deuteriumcad", "feature/local-autosave-recovery"]
+    paths:
+      - "crates/cad-app/**"
+      - ".github/workflows/ui-preview.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ui-preview-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: "-D warnings"
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: check
+          cache-on-failure: true
+      - name: Format sources for validation
+        run: |
+          cargo fmt --all
+          cargo fmt --all -- --check
+      - name: Save formatted sources
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-formatted-sources
+          path: crates/cad-app/src/*.rs
+          retention-days: 7
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: UI tests
+        run: cargo test -p cad-app
+      - name: Render real application previews
+        if: ${{ !cancelled() }}
+        env:
+          DEUTERIUMCAD_PREVIEW_DIR: target/ui-preview
+        run: |
+          mkdir -p target/ui-preview
+          rm -f target/ui-preview/*.png
+          cargo test -p cad-app appearance::tests::preview_appearance -- --nocapture
+          cargo test -p cad-app startup::tests::preview_splash -- --nocapture
+          cargo test -p cad-app autosave::tests::preview_recovery -- --nocapture
+      - name: Upload UI screenshots
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-screenshots
+          path: target/ui-preview/*.png
+          if-no-files-found: error
+          retention-days: 14
+      - name: Keep formatted sources and previews on the UI branch
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p docs/ui-preview
+          if compgen -G 'target/ui-preview/*.png' > /dev/null; then
+            rm -f docs/ui-preview/theme-*.png
+            cp target/ui-preview/*.png docs/ui-preview/
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A crates/cad-app/src docs/ui-preview
+          if ! git diff --cached --quiet; then
+            git commit -m "Format UI sources and capture theme previews"
+            git push origin HEAD:"${{ github.ref_name }}"
+          fi

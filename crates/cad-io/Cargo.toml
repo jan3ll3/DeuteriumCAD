@@ -1,0 +1,27 @@
+[package]
+name = "cad-io"
+description = "File I/O: native document format, STEP AP214 import/export, STL, OBJ and 3MF"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dependencies]
+cad-math.workspace = true
+cad-geom.workspace = true
+cad-brep.workspace = true
+cad-model.workspace = true
+cad-doc.workspace = true
+cad-sketch.workspace = true
+serde.workspace = true
+ron.workspace = true
+thiserror.workspace = true
+log.workspace = true
+rayon.workspace = true
+roxmltree.workspace = true
+miniz_oxide.workspace = true
+crc32fast.workspace = true
+
+[dev-dependencies]
+approx.workspace = true
+cad-mesh.workspace = true

@@ -1,0 +1,21 @@
+[package]
+name = "cad-brep"
+description = "Boundary representation topology with persistent naming and tessellation for the DeuteriumCAD kernel"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dependencies]
+cad-math.workspace = true
+cad-geom.workspace = true
+cad-mesh.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+spade.workspace = true
+smallvec.workspace = true
+log.workspace = true
+rayon.workspace = true
+
+[dev-dependencies]
+approx.workspace = true

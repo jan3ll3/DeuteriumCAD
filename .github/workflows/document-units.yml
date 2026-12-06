@@ -1,0 +1,81 @@
+name: Document units validation
+
+on:
+  push:
+    branches: [feature/document-units-settings]
+    paths:
+      - "crates/**"
+      - "Cargo.*"
+      - ".github/workflows/document-units.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: document-units-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: "-D warnings"
+
+jobs:
+  document-units:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: deuteriumcad-ui-checks
+          cache-on-failure: true
+          cache-workspace-crates: true
+      - name: Restore compiled test binaries
+        id: test-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: target
+          key: deuteriumcad-units-tests-${{ runner.os }}-${{ hashFiles('Cargo.lock') }}-${{ github.sha }}
+          restore-keys: |
+            deuteriumcad-units-tests-${{ runner.os }}-${{ hashFiles('Cargo.lock') }}-
+            deuteriumcad-units-tests-${{ runner.os }}-
+      - name: Format
+        run: cargo fmt --all -- --check
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Document, API and native persistence tests
+        id: core-tests
+        continue-on-error: true
+        run: |
+          result=0
+          cargo test -p cad-doc || result=1
+          cargo test -p cad-api --features gdrive || result=1
+          cargo test -p cad-io || result=1
+          exit "$result"
+      - name: Native UI tests
+        id: ui-tests
+        continue-on-error: true
+        run: cargo test -p cad-app
+      - name: Render document settings preview
+        env:
+          DEUTERIUMCAD_PREVIEW_DIR: docs/ui-preview/document-units
+        run: cargo test -p cad-app document_settings::tests::preview_units
+      - name: Upload previews
+        uses: actions/upload-artifact@v4
+        with:
+          name: document-units-preview
+          path: docs/ui-preview/document-units/*.png
+      - name: Require passing core and UI tests
+        if: always()
+        run: |
+          test '${{ steps.core-tests.outcome }}' = success
+          test '${{ steps.ui-tests.outcome }}' = success
+      - name: Cache compiled test binaries
+        if: always() && steps.test-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: target
+          key: deuteriumcad-units-tests-${{ runner.os }}-${{ hashFiles('Cargo.lock') }}-${{ github.sha }}

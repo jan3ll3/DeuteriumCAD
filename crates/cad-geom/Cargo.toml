@@ -1,0 +1,17 @@
+[package]
+name = "cad-geom"
+description = "Curves, surfaces, evaluation, projection, tessellation and intersection for the DeuteriumCAD kernel"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dependencies]
+cad-math.workspace = true
+serde.workspace = true
+rayon.workspace = true
+thiserror.workspace = true
+smallvec.workspace = true
+
+[dev-dependencies]
+approx.workspace = true

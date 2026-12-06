@@ -1,0 +1,17 @@
+[package]
+name = "cad-mesh"
+description = "Triangle mesh bodies for DeuteriumCAD: storage, compact encoding, display normals, measurements"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dependencies]
+cad-math.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+rayon.workspace = true
+
+[dev-dependencies]
+approx.workspace = true
+png.workspace = true
